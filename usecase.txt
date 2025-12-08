@@ -1,0 +1,275 @@
+ĐẶC TẢ CHI TIẾT USE CASE (NGHIỆP VỤ)
+1. NHÓM QUẢN LÝ TÀI KHOẢN (AUTHENTICATION)
+UC01: Đăng ký tài khoản
+Mục
+Nội dung
+Mô tả
+Cho phép người dùng mới tạo tài khoản để sử dụng hệ thống.
+Tiền điều kiện
+Người dùng chưa có tài khoản và đang ở màn hình khởi động.
+Luồng sự kiện chính
+1. Người dùng chọn chức năng "Đăng ký".
+2. Người dùng nhập: Tên đăng nhập, Mật khẩu, Họ tên, Email, SĐT, nhập lại mật khẩu.
+3. Người dùng nhấn "Xác nhận".
+4. Hệ thống kiểm tra định dạng dữ liệu.
+5. Hệ thống kiểm tra sự tồn tại của Tên đăng nhập.
+6. Hệ thống lưu tài khoản mới.
+7. Hệ thống thông báo thành công và chuyển về màn hình đăng nhập.
+Luồng thay thế
+5a. Tài khoản tồn tại: Hệ thống báo lỗi và yêu cầu chọn tên khác.
+Hậu điều kiện
+Tài khoản mới được tạo trong cơ sở dữ liệu.
+Input
+Thông tin cá nhân, Account info.
+Output
+Thông báo kết quả (Thành công/Thất bại).
+
+UC02: Đăng nhập
+Mục
+Nội dung
+Mô tả
+Xác thực người dùng để truy cập vào các chức năng bên trong.
+Tiền điều kiện
+Người dùng đã có tài khoản.
+Luồng sự kiện chính
+1. Người dùng nhập Tên đăng nhập và Mật khẩu.
+2. Người dùng nhấn "Đăng nhập".
+3. Hệ thống kiểm tra thông tin xác thực.
+4. Hệ thống cấp quyền truy cập và chuyển hướng vào Màn hình chính (Trang tìm kiếm cho User hoặc Trang quản trị cho Admin).
+Luồng thay thế
+3a. Sai thông tin: Hệ thống báo "Sai tên đăng nhập hoặc mật khẩu" và yêu cầu nhập lại.
+Hậu điều kiện
+Người dùng duy trì phiên làm việc (Session).
+Input
+Username, Password.
+Output
+Giao diện trang chủ (Dashboard).
+
+UC03: Đăng xuất (Logout)
+Mục
+Nội dung
+Mô tả
+Kết thúc phiên làm việc hiện tại của người dùng.
+Tiền điều kiện
+Người dùng đang đăng nhập trong hệ thống.
+Luồng sự kiện chính
+1. Người dùng nhấn nút "Đăng xuất" trên thanh menu.
+2. Hệ thống nhận yêu cầu, hủy phiên làm việc hiện tại.
+3. Hệ thống xóa thông tin tạm thời (session) của người dùng.
+4. Hệ thống chuyển hướng về màn hình Đăng nhập.
+Hậu điều kiện
+Người dùng trở về trạng thái chưa xác thực.
+Input
+Lệnh đăng xuất (Click button).
+Output
+Màn hình Đăng nhập.
+
+
+2. NHÓM NGHIỆP VỤ NGƯỜI DÙNG (USER)
+UC04: Tìm kiếm chuyến bay (Search Flights)
+Mục
+Nội dung
+Mô tả
+Tìm kiếm chuyến bay theo tiêu chí và hỗ trợ sắp xếp kết quả ngay trên danh sách hiển thị.
+Tiền điều kiện
+Người dùng đã đăng nhập thành công.
+Luồng sự kiện chính
+1. Người dùng nhập thông tin: Điểm đi, Điểm đến, Ngày khởi hành, Số lượng khách.
+2. Người dùng nhấn nút "Tìm kiếm".
+3. Hệ thống truy vấn và hiển thị danh sách các chuyến bay phù hợp.
+4. Trên giao diện kết quả, Người dùng chọn chức năng Sắp xếp (Sort by):
+- Giá: Thấp đến Cao
+- Thời gian bay: Ngắn nhất
+- Giờ khởi hành: Sớm nhất
+5. Hệ thống sắp xếp lại danh sách hiển thị theo lựa chọn của người dùng.
+Luồng thay thế
+3a. Không tìm thấy: Hệ thống thông báo "Không có chuyến bay phù hợp với tiêu chí".
+Hậu điều kiện
+Danh sách chuyến bay được hiển thị và sắp xếp theo ý người dùng.
+Input
+Tiêu chí tìm kiếm (Search Criteria), Tùy chọn sắp xếp (Sort Option).
+Output
+Danh sách chuyến bay (đã sort).
+
+UC05: So sánh chuyến bay đã chọn (Compare Selected)
+Mục
+Nội dung
+Mô tả
+Người dùng chọn thủ công một vài chuyến bay từ danh sách tìm kiếm để xem so sánh chi tiết side-by-side.
+Tiền điều kiện
+Đã thực hiện UC04 và đang nhìn thấy danh sách kết quả.
+Luồng sự kiện chính
+1. Tại danh sách kết quả tìm kiếm, Người dùng tích chọn (checkbox) các chuyến bay muốn so sánh (ví dụ: chọn 2-3 chuyến).
+2. Người dùng nhấn nút "So sánh chi tiết".
+3. Client gửi danh sách mã chuyến bay (Flight IDs) đã chọn lên Server.
+4. Server trả về thông tin chi tiết của các chuyến bay đó.
+5. Hệ thống hiển thị Màn hình So sánh (dạng bảng cột), đối chiếu trực tiếp các thông số: Giờ bay, Hãng, Giá vé, Tiện ích đi kèm.
+Luồng thay thế
+2a. Chọn ít hơn 2 chuyến: Hệ thống báo "Vui lòng chọn ít nhất 2 chuyến bay để so sánh".
+2b. Chọn quá nhiều (VD: > 4): Hệ thống báo "Chỉ được so sánh tối đa 4 chuyến bay cùng lúc".
+Hậu điều kiện
+Màn hình so sánh chi tiết được hiển thị.
+Input
+Danh sách các Flight ID được chọn.
+Output
+Giao diện bảng so sánh (Comparison Matrix View).
+
+UC06: Đặt vé máy bay (Book Flight)
+Mục
+Nội dung
+Mô tả
+Người dùng chọn chuyến bay và nhập thông tin hành khách để tiến hành giữ chỗ.
+Tiền điều kiện
+Người dùng đã tìm kiếm và nhìn thấy danh sách chuyến bay (UC04).
+Luồng sự kiện chính
+1. Người dùng chọn một chuyến bay cụ thể từ danh sách.
+2. Hệ thống hiển thị chi tiết chuyến bay và form nhập thông tin.
+3. Người dùng nhập thông tin hành khách (Họ tên, CMND/CCCD, Số điện thoại) tương ứng với số lượng hành khách đã chọn. 
+4. Người dùng nhấn nút "Tiếp tục thanh toán".
+5. Hệ thống kiểm tra lại số lượng ghế trống hiện tại.
+6. Hệ thống tạo đơn đặt vé với trạng thái "Chờ thanh toán" (Pending).
+7. Hệ thống chuyển hướng sang màn hình thanh toán.
+Luồng thay thế
+5a. Hết ghế: Trong lúc người dùng nhập liệu, ghế cuối cùng đã bị người khác đặt. Hệ thống báo lỗi "Hết vé" và quay lại màn hình tìm kiếm.
+Hậu điều kiện
+Đơn hàng được tạo tạm thời, hệ thống chuyển sang Use Case Thanh toán.
+Input
+Thông tin hành khách (Passenger Info).
+Output
+Form thanh toán hoặc Thông báo lỗi hết vé.
+
+UC07: Thanh toán trực tuyến (Payment)
+Mục
+Nội dung
+Mô tả
+Người dùng thực hiện thanh toán cho vé đã đặt để hoàn tất quy trình.
+Tiền điều kiện
+Đã hoàn thành UC06 (Có đơn đặt vé trạng thái "Chờ thanh toán").
+Luồng sự kiện chính
+1. Hệ thống hiển thị tổng số tiền và các phương thức thanh toán.
+2. Người dùng chọn phương thức (Thẻ tín dụng / Ví điện tử).
+3. Người dùng nhập thông tin thanh toán (Số thẻ, CVV / Quét QR).
+4. Người dùng nhấn "Xác nhận thanh toán".
+5. Client gửi yêu cầu thanh toán tới Server.
+6. Server xử lý giao dịch (giả lập kiểm tra số dư/thẻ hợp lệ).
+7. Nếu thành công, Server cập nhật trạng thái vé sang "Đã đặt" (Confirmed), trừ số ghế trống trong CSDL.
+8. Server gửi thông báo thành công về Client.
+Luồng thay thế
+6a. Thanh toán thất bại: Do không đủ số dư, sai thông tin thẻ hoặc lỗi mạng. Server trả về lỗi. Client hiển thị "Thanh toán thất bại" và cho phép thử lại.
+Hậu điều kiện
+Vé chuyển trạng thái thành công, số ghế trên chuyến bay giảm đi, kích hoạt UC08 (Gửi vé).
+Input
+Thông tin thanh toán (Payment Credentials).
+Output
+Thông báo kết quả giao dịch (Thành công/Thất bại).
+
+UC08: Nhận mã vé điện tử
+Mục
+Nội dung
+Mô tả
+Hệ thống gửi thông tin vé cho người dùng sau khi thanh toán.
+Tiền điều kiện
+UC06 & UC07 hoàn tất thành công.
+Luồng sự kiện chính
+1. Hệ thống tự động tạo mã đặt chỗ (Booking Code).
+2. Hệ thống gửi mã vé và chi tiết hành trình qua phương thức liên lạc (Email/Tin nhắn giả lập).
+3. Hiển thị mã vé ngay trên màn hình ứng dụng.
+Input
+Thông tin vé đã đặt.
+Output
+Mã vé (Ticket Code/PNR).
+
+UC09: Quản lý vé đã đặt
+Mục
+Nội dung
+Mô tả
+Xem lại lịch sử, hủy hoặc đổi vé.
+Tiền điều kiện
+Người dùng đã từng đặt vé.
+Luồng sự kiện chính
+1. Người dùng vào menu "Vé của tôi".
+2. Hệ thống hiển thị danh sách vé.
+3. Người dùng chọn 1 vé để xem chi tiết.
+4. Người dùng chọn "Hủy vé" (nếu cần).
+5. Hệ thống kiểm tra điều kiện hủy (thời gian trước giờ bay).
+6. Hệ thống cập nhật trạng thái vé thành "Đã hủy" và hoàn lại ghế trống.
+Luồng thay thế
+5a. Không đủ điều kiện: Quá giờ được phép hủy. Hệ thống từ chối yêu cầu.
+Input
+Mã vé, Yêu cầu (Xem/Hủy/Đổi).
+Output
+Chi tiết vé hoặc Trạng thái cập nhật.
+
+UC10: Nhận thông báo chuyến bay
+Mục
+Nội dung
+Mô tả
+Nhận cảnh báo khi chuyến bay thay đổi lịch trình.
+Tiền điều kiện
+Người dùng có vé của chuyến bay đang bị thay đổi.
+Luồng sự kiện chính
+1. Admin cập nhật trạng thái chuyến bay (Delay/Hủy).
+2. Hệ thống xác định danh sách người dùng bị ảnh hưởng.
+3. Hệ thống gửi thông báo đến màn hình người dùng.
+4. Người dùng nhận được popup/tin nhắn thông báo.
+Input
+Sự kiện thay đổi chuyến bay (từ hệ thống).
+Output
+Thông báo hiển thị trên Client.
+
+
+3. NHÓM QUẢN TRỊ VIÊN (ADMIN)
+UC11: Quản lý chuyến bay (Thêm/Sửa/Xóa)
+Mục
+Nội dung
+Mô tả
+Admin thao tác với dữ liệu chuyến bay.
+Tiền điều kiện
+Đăng nhập với quyền Admin.
+Luồng sự kiện chính
+1. Admin chọn "Quản lý chuyến bay".
+2. Admin chọn "Thêm mới".
+3. Nhập: Mã chuyến, Điểm đi/đến, Giờ bay, Tổng số ghế.
+4. Nhấn "Lưu".
+5. Hệ thống lưu chuyến bay mới vào CSDL.
+Input
+Thông tin chuyến bay.
+Output
+Danh sách chuyến bay được cập nhật.
+
+UC12: Quản lý giá vé
+Mục
+Nội dung
+Mô tả
+Admin thiết lập giá cho các hạng ghế.
+Tiền điều kiện
+Chuyến bay đã được tạo.
+Luồng sự kiện chính
+1. Admin chọn chuyến bay cần sửa giá.
+2. Hệ thống hiển thị giá hiện tại.
+3. Admin nhập giá mới cho hạng Phổ thông và Thương gia.
+4. Nhấn "Cập nhật".
+5. Hệ thống lưu giá mới.
+Hậu điều kiện
+Người dùng tìm kiếm sẽ thấy giá mới.
+Input
+FlightID, Giá mới (Economy/Business).
+Output
+Thông báo cập nhật thành công.
+
+UC13: Xem Log hệ thống
+Mục
+Nội dung
+Mô tả
+Admin xem lịch sử hoạt động của hệ thống để kiểm soát lỗi hoặc gian lận.
+Tiền điều kiện
+Đăng nhập quyền Admin.
+Luồng sự kiện chính
+1. Admin chọn menu "Logs hệ thống".
+2. Admin chọn bộ lọc (theo ngày, theo loại hành động).
+3. Hệ thống tải dữ liệu log (đăng nhập, đặt vé, hủy vé...).
+4. Hiển thị danh sách log chi tiết.
+Input
+Tiêu chí lọc log (Filter).
+Output
+Danh sách bản ghi log (Log records).
